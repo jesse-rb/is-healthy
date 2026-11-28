@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: is-healthy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: is-healthy
+  template:
+    metadata:
+      labels:
+        app: is-healthy
+    spec:
+      # imagePullSecrets:
+      #   - name: is-healthy-container-registry
+      containers:
+        - name: is-healthy
+          image: ghcr.io/jesse-rb/is-healthy:main
+          # image: is-healthy:local
+          imagePullPolicy: Always
+          # imagePullPolicy: Never    # use the locally built image, don't try to pull
+          ports:
+            - containerPort: 8080
+          env: []
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: is-healthy
+spec:
+  selector:
+    app: is-healthy
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
