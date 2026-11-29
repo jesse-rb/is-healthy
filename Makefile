@@ -3,13 +3,6 @@ go-up:
 
 up: go-up
 
-k8s-docker-registry-access: ## for documentation purposes only
-	kubectl create secret docker-registry is-healthy-container-registry \
-	  --docker-server=[registry e.g. ghcr.io] \
-	  --docker-username=[username e.g. jesse-rb] \
-	  --docker-password=[password] \
-	  --namespace=default
-
 k8s-apply:
 	kubectl apply -f k8s/
 

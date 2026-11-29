@@ -1,21 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: is-healthy
+  name: api
+  namespace: is-healthy
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: is-healthy
+      app: api
   template:
     metadata:
       labels:
-        app: is-healthy
+        app: api
     spec:
-      # imagePullSecrets:
-      #   - name: is-healthy-container-registry
+      imagePullSecrets:
+        - name: is-healthy-container-registry
       containers:
-        - name: is-healthy
+        - name: api
           image: ghcr.io/jesse-rb/is-healthy:main
           # image: is-healthy:local
           imagePullPolicy: Always
@@ -27,10 +28,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: is-healthy
+  name: api
+  namespace: is-healthy
 spec:
   selector:
-    app: is-healthy
+    app: api
   ports:
     - name: http
       port: 8080

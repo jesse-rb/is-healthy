@@ -71,27 +71,34 @@ kubectl delete -f k8s/
 
 Check pods:
 ```bash
-kubectl get pods
+kubectl get pods -n is-healthy
 ```
 
 Describe our service's pod:
 ```bash
-kubectl describe pods -l app=is-healthy
+kubectl describe pods -n is-healthy
 ```
 
 Get logs from our service's pods:
 ```bash
-kubectl logs service/is-healthy
+kubectl logs service/api -n is-healthy
 ```
 
 **Test the service**
 
 Port forward the service:
 ```bash
-kubectl port-forward service/is-healthy 8080:8080
+kubectl port-forward service/api 8080:8080 -n is-healthy
 ```
 
 Send a GET request to the service
 ```bash
 curl localhost:8080/is-healthy/health
+```
+
+**Redeply after image updates**
+
+After image updates e.g. code changes and rebuilding image, reploy pods:
+```bash
+kubectl rollout restart deployment/api -n is-healthy
 ```

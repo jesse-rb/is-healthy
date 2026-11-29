@@ -1,0 +1,28 @@
+name: Deploy API
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DEPLOYMENT: api
+
+jobs:
+  restart:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write kubeconfig
+        env:
+          KUBECONFIG_BASE64: ${{ secrets.KUBECONFIG_BASE64 }}
+        run: |
+          echo "$KUBECONFIG_BASE64" | base64 -d > "$RUNNER_TEMP/kubeconfig"
+          chmod 600 "$RUNNER_TEMP/kubeconfig"
+          echo "KUBECONFIG=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+
+      - name: Start deployment
+        run: kubectl rollout restart deployment/$DEPLOYMENT
+
+      - name: Wait for rollout
+        run: kubectl rollout status deployment/$DEPLOYMENT --timeout=120s
